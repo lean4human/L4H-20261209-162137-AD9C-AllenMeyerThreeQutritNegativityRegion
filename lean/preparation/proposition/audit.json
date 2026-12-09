@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "All unit vectors qualify, including computational basis states and states with zero coefficients or reduced states of deficient rank.",
+      "clause": "unit-state",
+      "conclusion": "The target requires one matching family member for each such input, with the matching amplitudes allowed to depend on that input.",
+      "definitions": "The basis of the tensor product identifies its vectors with functions Fin 3 × Fin 3 × Fin 3 → ℂ, with the parties ordered A, B, C.",
+      "dependencies": "This translation uses the standard orthonormal tensor-product basis and Complex.normSq, which equals the squared modulus of a complex coefficient.",
+      "hypotheses": "The orthonormal product basis gives exactly the sum of Complex.normSq entries as the squared Hilbert norm, so the antecedent specifies a unit vector.",
+      "nonvacuity": "The vector supported only at (0,0,0) with coefficient 1 has sum of squared moduli 1 and witnesses that the input domain is populated.",
+      "quantifiers": "The universal quantifier ranges over every complex coefficient array on the three local bases before any family coefficients are chosen.",
+      "scope_and_credit": "Allen and Meyer discuss pure tripartite qudit states. The frozen input takes each local dimension to be three, the first dimension covered by their conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite-index sums and rank-one construction remain defined even for product states and for singular reduced densities.",
+      "clause": "rank-one-density-and-marginals",
+      "conclusion": "The computed matrices are the marginals entering the AB and AC cuts. The global density enters the A|BC cut with BC grouped as the second factor.",
+      "definitions": "The outer product of the vector with its conjugate is the rank-one density. partialTraceRight sums diagonal entries on the discarded factor.",
+      "dependencies": "The formulas follow from matrix outer products, associating tensor indices in the indicated order, and diagonal summation over the discarded subsystem.",
+      "hypotheses": "Unit normalization makes the density have trace one. The AB reduction groups AB and sums over C, while the AC reduction groups AC and sums over B.",
+      "nonvacuity": "For the unit state supported at 000, the global matrix and both reduced matrices are rank-one coordinate projectors with trace one.",
+      "quantifiers": "The three density matrices are computed for each input and by the same formulas for each proposed family witness.",
+      "scope_and_credit": "The AB and AC marginals implement the cuts in Allen and Meyer’s Eqs. (2) and (13). The global cut treats the composite system BC as one factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace norm still applies to singular and positive semidefinite partial transposes. In the positive semidefinite case the trace norm is one and the negativity vanishes.",
+      "clause": "negativity",
+      "conclusion": "The first- and second-factor partial transposes are related by full transpose, which preserves singular values. The Lean negativity is therefore the paper negativity divided by two.",
+      "definitions": "For trace-one density ρ the trace norm of ρ^{T_A} minus one is twice the sum of magnitudes of its negative eigenvalues, as required by Bell normalization.",
+      "dependencies": "The trace norm is the real trace of the positive square root of MᴴM. Full transpose preserves the singular values in the finite product basis.",
+      "hypotheses": "All compared matrices are trace-one and Hermitian by their construction. Partial transpose preserves trace and Hermiticity, so their trace norms are at least one.",
+      "nonvacuity": "For the product state supported at 000 the three partial transposes are coordinate projectors and the three negativities are zero.",
+      "quantifiers": "A single negativity convention compares input and family states on all three cuts. Each cut uses the density appropriate to its two factors.",
+      "scope_and_credit": "The Bell-normalized convention is from Allen and Meyer, p. 2, Eq. (2). The Lean convention is the half-scaled quantity used in the fixed TrureTuring claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The test p.1 ≠ 0 keeps the excited coordinates disjoint from 000. At the two nonzero levels the three distinct support patterns are disjoint.",
+      "clause": "equation-13-family",
+      "conclusion": "The four cases of familyState give precisely the amplitudes of Eq. (13) at D=3, including the ground state coefficient and all six excited coordinates.",
+      "definitions": "At j=1 and j=2 the three excited-level terms occupy coordinates j0j, jj0 and jjj. The coefficient at 000 is d and every other coordinate is zero.",
+      "dependencies": "The identification uses the product basis and the real-to-complex coercion of the four amplitudes at exactly the positions displayed in Eq. (13).",
+      "hypotheses": "The family uses the real nonnegative coefficients carried from the parametrization on p. 2, with the normalization specified by the surrounding frozen assumptions.",
+      "nonvacuity": "The choice a=b=c=0 and d=1 is an allowed family member and returns the unit basis vector at 000.",
+      "quantifiers": "One tuple of real amplitudes defines the entire witness state. Its a, b and c values are independent of the summation index j.",
+      "scope_and_credit": "Allen and Meyer introduce this family on p. 4, Eq. (13). The full family in the target includes c≥0, as in the conjecture paragraph following the equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Weak inequalities keep the faces with some zero coefficients, including c=0 and the all-excited case d=0 when the remaining squared amplitudes sum to one half.",
+      "clause": "normalization-and-amplitudes",
+      "conclusion": "These hypotheses select unit pure inputs and unit members of the stated family, so the coordinate comparison uses genuine density matrices on both sides.",
+      "definitions": "The input norm is the sum of squared moduli over 27 coordinates. Orthogonality of the seven family support positions gives d² plus twice a²+b²+c².",
+      "dependencies": "Both normalizations use orthonormal coordinates. Each of the three excited amplitudes occurs twice, giving the real factor 2 in the Lean equality.",
+      "hypotheses": "The witness must satisfy all four weak nonnegativity constraints and the single real normalization equality. The input independently has squared norm one.",
+      "nonvacuity": "A witness satisfying the coefficient restrictions and normalization is (0,0,0,1). The corresponding product input is also unit normalized.",
+      "quantifiers": "The input condition is imposed on each universally quantified pure state. Each input has its own existential choice of a, b, c and d.",
+      "scope_and_credit": "Page 2, Eq. (3), specifies the nonnegative real coefficients and usual normalization. Page 4, Eq. (13), repeats the three excited amplitudes at each nonzero level.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero negativity coordinate is included in the comparison. Exact equality retains the boundary and the interior of the attainable set.",
+      "clause": "simultaneous-coverage",
+      "conclusion": "Equality of all three coordinates characterizes coverage: applying a fixed permutation and multiplying by two and squaring each nonnegative coordinate preserves and reflects equality.",
+      "definitions": "The paper orders the squared quantities AC, AB, A|BC. The Lean triple orders unsquared half-negativities AB, AC, A|BC, with both sides in that order.",
+      "dependencies": "The equivalence uses the same trace-norm convention conversion on both sides and a fixed coordinate permutation. The family triples automatically lie in the attainable set.",
+      "hypotheses": "Both states are unit normalized, so each reduced or global density has trace one and each negativity is nonnegative. Squaring is injective on this domain.",
+      "nonvacuity": "The |000⟩ input and the witness with d=1 and a=b=c=0 match all three coordinates, illustrating the coverage relation on an allowed state.",
+      "quantifiers": "The quantifier order is for every normalized input there exists a single normalized family state. All three coordinate matches use that same witness.",
+      "scope_and_credit": "Allen and Meyer posit coverage for D>2 after Eq. (13). This is their dimension-three instance in the positive direction, whose negation is the separate fixed TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9e22d4facbf6eb8e88014bc2bb96ade511601eae7d912a86fd04f1d95beb7499",
+  "repository": "lean4human/L4H-20261209-162137-AD9C-AllenMeyerThreeQutritNegativityRegion",
+  "reviewer_operation": "site-review-MApvs9xHeLTRXCZ3C3sZI68IROqE_C-uI0S6qncmU-A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchored clauses cover the complete dimension-three instance of the Eq. (13) coverage conjecture: the universal unit-state domain, the global density and two marginal constructions, the Bell-normalized negativity convention, every support position of the shared-amplitude family, all witness constraints and simultaneous coordinate equality. The family normalizes to a pure three-qutrit state, so containment in the attainable set is automatic. The fixed permutations, scaling and injective squaring recover the paper’s coordinates, and the 2017 source still presents the coverage assertion as conjectural.",
+  "source_digest": "e3b8558551f18f3edb416daa5b6dea536e37a29f05e098ff296707c034f13fdf",
+  "target_id": "proposition"
+}
