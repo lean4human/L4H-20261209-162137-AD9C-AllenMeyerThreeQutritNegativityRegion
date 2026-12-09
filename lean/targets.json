@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-162137-AD9C-AllenMeyerThreeQutritNegativityRegion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $|\\psi\\rangle$ be any unit vector in $(\\mathbb{C}^3)^{\\otimes 3}$ on the parties $A,B,C$, let $\\rho_{ABC}=|\\psi\\rangle\\langle\\psi|$, and set $\\rho_{AB}=\\operatorname{Tr}_C\\rho_{ABC}$ and $\\rho_{AC}=\\operatorname{Tr}_B\\rho_{ABC}$. For a bipartite density matrix $\\rho$, put $N(\\rho)=\\|\\rho^{T_A}\\|_1-1$, where $T_A$ is partial transposition on $A$ and $\\|\\cdot\\|_1$ is the trace norm. Write $N_{A|B}=N(\\rho_{AB})$, $N_{A|C}=N(\\rho_{AC})$, and $N_{A|BC}=N(\\rho_{ABC})$ for the indicated cuts.\n\nDoes every such $|\\psi\\rangle$ have the same triple $(N_{A|C}^2,N_{A|B}^2,N_{A|BC}^2)$ as some normalized state from Eq. (13) at $D=3$?\n\n$$\n|\\Phi(a,b,c,d)\\rangle\n= d|000\\rangle+\\sum_{j=1}^{2}\\bigl(a|j0j\\rangle+b|jj0\\rangle+c|jjj\\rangle\\bigr).\n$$",
+          "title": "Allen–Meyer’s negativity region conjecture for three qutrits",
+          "value": "Dimension three is the first higher-dimensional case of the conjecture. The proposed family supplies a parametrization used to derive a candidate boundary polynomial with 143 terms. The question asks whether that family covers the entire three-qutrit region."
+        },
+        "zh": {
+          "statement": "取系统 $A,B,C$ 上的任意单位向量 $|\\psi\\rangle\\in(\\mathbb{C}^3)^{\\otimes 3}$，令 $\\rho_{ABC}=|\\psi\\rangle\\langle\\psi|$、$\\rho_{AB}=\\operatorname{Tr}_C\\rho_{ABC}$、$\\rho_{AC}=\\operatorname{Tr}_B\\rho_{ABC}$。对二体密度矩阵 $\\rho$，定义纠缠负性 $N(\\rho)=\\|\\rho^{T_A}\\|_1-1$，其中 $T_A$ 表示对 $A$ 作部分转置，$\\|\\cdot\\|_1$ 为迹范数。按所示二分割，记 $N_{A|B}=N(\\rho_{AB})$、$N_{A|C}=N(\\rho_{AC})$ 和 $N_{A|BC}=N(\\rho_{ABC})$。\n\n每个这样的 $|\\psi\\rangle$ 是否都能由式 (13) 在 $D=3$ 时的某个归一化态实现相同的平方负性三元组 $(N_{A|C}^2,N_{A|B}^2,N_{A|BC}^2)$？\n\n$$\n|\\Phi(a,b,c,d)\\rangle\n= d|000\\rangle+\\sum_{j=1}^{2}\\bigl(a|j0j\\rangle+b|jj0\\rangle+c|jjj\\rangle\\bigr).\n$$",
+          "title": "Allen–Meyer 三个三能级量子系统的纠缠负性区域猜想",
+          "value": "维数三是猜想中高于量子比特维数的首个情形。论文用所提态族的参数形式导出含 143 项的候选边界多项式。本题检验该态族能否覆盖整个三方三能级负性区域。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Grant W. Allen",
+          "David A. Meyer"
+        ],
+        "locator": "arXiv:1502.04807v2, printed and PDF p. 4, left column, Eq. (13) and the paragraph ending “for D > 2 as well”, restricted to D = 3. Page 2, Eqs. (2)–(3), gives the negativity convention and real nonnegative coefficients carried into Eq. (13).",
+        "path": "README.md",
+        "prior_credit": "Allen and Meyer give the three-qubit region on pp. 3–4, Eq. (12), and pose the higher-dimensional conjecture after Eq. (13). TrureTuring issue #18420 fixes the dimension-three specialization and the cited theorem D5.S3.Quantum.Entanglement.AllenMeyerNegativityRegionRefutation.result gives its formal refutation.",
+        "revision": "1e99503081deffc9c49eff935b46ce4a53570cd6",
+        "sha256": "e3b8558551f18f3edb416daa5b6dea536e37a29f05e098ff296707c034f13fdf"
+      },
+      "state": "preparing",
+      "target_digest": "92056d685bc8f880073cec29337a676166424fc4252850d64b0607402ae99644"
+    }
+  }
 }
