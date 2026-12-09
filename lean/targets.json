@@ -24,6 +24,30 @@
           "value": "维数三是猜想中高于量子比特维数的首个情形。论文用所提态族的参数形式导出含 143 项的候选边界多项式。本题检验该态族能否覆盖整个三方三能级负性区域。"
         }
       },
+      "review": {
+        "boundary_cases": "All allowed zero coefficients and singular partial transposes are included. The whole A|BC cut retains both systems B and C. Zero negativity is included in the equality.",
+        "correspondence": {
+          "conclusion": "The same normalized family member realizes the three coordinates for the given input. This expresses the coverage direction of the conjectured equality of the attainable sets.",
+          "correspondence": "Reindexing product bases realizes the two reductions. Full transpose preserves the trace norm. Scaling and squaring the three nonnegative quantities, then swapping the first two coordinates, gives the paper triple.",
+          "definitions": "The rank-one density gives two partial traces and one full bipartition. The Lean definitions compute the trace norm of the second-factor partial transpose and use half of the Bell-normalized negativity in Eq. (2).",
+          "hypotheses": "The input is any pure unit vector on three factors of dimension three. Witness amplitudes a, b, c, d are nonnegative real numbers, shared across the two nonzero levels, and satisfy the family normalization.",
+          "reviewer": "site-review-MApvs9xHeLTRXCZ3C3sZI68IROqE_C-uI0S6qncmU-A",
+          "scope": "The positive dimension-three claim is attributed to Allen and Meyer. The proposition concerns Eq. (13) coverage, while the higher dimensions, the exact boundary independently of the family and the large-dimension conjecture have separate scope.",
+          "source_statement": "At p. 4, Eq. (13) and the conjecture paragraph assert that the normalized family realizes the entire set of squared negativity triples for each D>2. The frozen target takes D=3."
+        },
+        "dependencies": "The target imports Mathlib for finite complex matrices, conjugate transpose, the positive square root, finite sums and real arithmetic. The later refutation is a separate TrureTuring citation.",
+        "domains": "Unit vectors have complex coordinates indexed by Fin 3 × Fin 3 × Fin 3. The witness coefficients are real, and the compared coordinates are real trace-norm quantities.",
+        "evidence": {
+          "audit_sha256": "25f4f7c5d37562ec1dc56449028c56d57d09857eec9b62f646febf07d7abc689",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9e22d4facbf6eb8e88014bc2bb96ade511601eae7d912a86fd04f1d95beb7499"
+        },
+        "nonvacuity": "The unit state supported at 000 supplies an input and is the family state with d=1 and a=b=c=0, realizing the all-zero triple.",
+        "preparer": "site-publication-1e99503081deffc9c49eff935b46ce4a53570cd6",
+        "reviewer": "site-review-MApvs9xHeLTRXCZ3C3sZI68IROqE_C-uI0S6qncmU-A",
+        "source_sha256": "e3b8558551f18f3edb416daa5b6dea536e37a29f05e098ff296707c034f13fdf",
+        "target_digest": "92056d685bc8f880073cec29337a676166424fc4252850d64b0607402ae99644"
+      },
       "source": {
         "authors": [
           "Grant W. Allen",
@@ -35,7 +59,7 @@
         "revision": "1e99503081deffc9c49eff935b46ce4a53570cd6",
         "sha256": "e3b8558551f18f3edb416daa5b6dea536e37a29f05e098ff296707c034f13fdf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "92056d685bc8f880073cec29337a676166424fc4252850d64b0607402ae99644"
     }
   }
